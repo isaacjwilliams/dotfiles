@@ -22,9 +22,9 @@ shellcheck = "latest"
 heroku = "latest"
 
 # Semaphore CLI. The documented installer curls a shell script into bash and
-# writes to /usr/local/bin; ubi grabs the same goreleaser assets straight from
-# the GitHub release. Repo is `cli` but the binary is `sem`, hence exe.
-"ubi:semaphoreci/cli" = { version = "latest", exe = "sem" }
+# writes to /usr/local/bin; the github backend downloads the same goreleaser
+# assets from the GitHub release and discovers the `sem` binary automatically.
+"github:semaphoreci/cli" = "latest"
 zoxide = "latest"
 stripe = "latest"
 
