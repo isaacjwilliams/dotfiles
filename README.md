@@ -44,6 +44,10 @@ After the reboot, sign in to the things that intentionally carry no credentials
 here: `gh auth login`, 1Password, Dropbox, Chrome, Spotify, Tailscale
 (`sudo tailscale up`), and `heroku login` / `stripe login` if you need them.
 
+Set up Claude Code and Codex from the private
+[agents](https://github.com/isaacjwilliams/agents) repo: clone it to
+`~/Code/agents` and run `./install`.
+
 Set up the agent crew separately using [crew-home](https://github.com/isaacjwilliams/crew-home).
 
 Switch the remote to SSH once `gh auth login` has set up a key:
@@ -190,7 +194,6 @@ group that are in the chezmoi source, not the whole live directory.
 | `.config/dolphinrc`, `.config/mimeapps.list`, `.config/chrome-flags.conf`, `.config/autostart/*.desktop` | Desktop integration | Default applications, Chrome's keyring flag, 1Password and Dropbox autostart. `mimeapps.list` routes `claude-cli://` to Claude Code's own desktop entry, which is deliberately not tracked — see below. |
 | `.local/bin/{devlay,wsclose,hypr-monitors}` | Hyprland helpers | `devlay` opens a layout of windows on an empty workspace; `wsclose` closes a workspace without force-killing shared-process clients; `hypr-monitors` writes the per-machine monitor file. |
 | `.local/bin/keyring-doctor` | Diagnostic | Prints which secret store owns `org.freedesktop.secrets`, which one holds secrets, whether the login collection is locked, and the state of the PAM wiring. Read-only; nothing it runs can raise a prompt. |
-| `.claude/*`, `.codex/AGENTS.md`, `.codex/config.toml`, `.codex/skills/*` | Claude Code, Codex | Personal instructions, settings, statusline, and skills — including `sync-chezmoi-dotfiles`, which is the procedure for importing live changes back into this repo. The Codex template merges saved preferences and MCP definitions into existing configuration, preserving local trust decisions and runtime state without storing them in this repository. |
 
 ## Deliberately not managed
 
@@ -202,6 +205,9 @@ because they live under `~/.config`.
   profiles and login databases. chezmoi's `private_` prefix preserves
   restrictive permissions — it does **not** encrypt. Secrets are omitted, not
   committed.
+- **Claude Code and Codex setup.** Instructions, skills, commands and the
+  statusline live in the `agents` repo, which is shared with macOS.
+  `.claude/settings.json` and `.codex/config.toml` belong to each machine.
 - **Noctalia's generated theme files.** Noctalia rewrites them from
   `.config/noctalia/config.toml` on every palette change. The wiring that
   references them is tracked; the color values are not. See `.chezmoiignore`.
@@ -234,7 +240,7 @@ chezmoi add --secrets error ~/.config/example/config
 chezmoi cd && git status
 ```
 
-`.codex/skills/sync-chezmoi-dotfiles` documents this loop in full.
+The `sync-chezmoi-dotfiles` skill in the `agents` repo documents this loop in full.
 
 To add a package, edit `.chezmoidata/packages.toml` and run `chezmoi apply`;
 the change to the list is what makes the install script run again. `shelly
