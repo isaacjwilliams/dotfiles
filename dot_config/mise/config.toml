@@ -39,18 +39,6 @@ _.path = ["{{env.HOME}}/go/bin"]
 # never takes the data with it.
 PGDATA = "{{env.HOME}}/.local/share/postgres/16"
 
-[tasks.lazyvim-install]
-description = "Install LazyVim starter"
-run = '''
-if [ -e "$HOME/.config/nvim" ]; then
-  echo "$HOME/.config/nvim already exists; refusing to overwrite"
-  exit 1
-fi
-
-git clone https://github.com/LazyVim/starter "$HOME/.config/nvim"
-rm -rf "$HOME/.config/nvim/.git"
-'''
-
 [tasks.shell-integration]
 description = "Regenerate fish completions/integration for mise-managed tools"
 run = '''

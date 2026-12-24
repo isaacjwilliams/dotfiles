@@ -189,7 +189,6 @@ group that are in the chezmoi source, not the whole live directory.
 | `.config/zellij/config.kdl` | Zellij | `theme "noctalia"` resolves to the theme file Noctalia renders into `themes/`. Unlike the terminals, zellij gets no placeholder for that file: it starts fine when the theme is missing, but refuses to start on one that is empty or holds no theme node. |
 | `.config/btop/btop.conf`, `.config/micro/settings.json`, `.config/satty/config.toml` | btop, micro, satty | |
 | `.config/mise/config.toml` | mise | The whole non-distro toolchain plus the tasks that bootstrap it: `shell-integration`, `fish-plugins`, `node-corepack`, and the local Postgres cluster helpers. Its `postinstall` hook is what makes `mise install` enough. |
-| `.config/nvim/init.lua`, `lazy-lock.json`, `lua/config/*`, `lua/plugins/*`, `AGENTS.md`, `.neoconf.json`, `stylua.toml` | Neovim / LazyVim | `lazy.nvim` clones itself on first launch; Mason installs language tooling. Ruby and Node come from mise. |
 | `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/worktrunk/config.toml`, `.gitconfig` | Git tooling | delta as pager and diff filter. `gh`'s `hosts.yml` and worktrunk's approval/lock files are intentionally not managed. |
 | `.config/dolphinrc`, `.config/mimeapps.list`, `.config/chrome-flags.conf`, `.config/autostart/*.desktop` | Desktop integration | Default applications, Chrome's keyring flag, 1Password and Dropbox autostart. `mimeapps.list` routes `claude-cli://` to Claude Code's own desktop entry, which is deliberately not tracked — see below. |
 | `.local/bin/{devlay,wsclose,hypr-monitors}` | Hyprland helpers | `devlay` opens a layout of windows on an empty workspace; `wsclose` closes a workspace without force-killing shared-process clients; `hypr-monitors` writes the per-machine monitor file. |
@@ -214,8 +213,7 @@ because they live under `~/.config`.
 - **Anything fisher or mise generates.** `.config/fish/completions`,
   `conf.d/{fzf,zoxide}.fish`, the `_fzf_*` and `wt` functions, and
   `fish_variables`. `fish_plugins` is the tracked manifest they come from.
-- **Upstream checkouts.** `.config/ghostty/shaders`, `lazy.nvim` and its
-  plugins, Mason's tooling, mise's installed runtimes.
+- **Upstream checkouts.** `.config/ghostty/shaders`, mise's installed runtimes.
 - **Application-owned desktop entries.**
   `.local/share/applications/claude-code-url-handler.desktop`. Claude Code
   rewrites it roughly daily and on every version change, pointing `Exec=` at
@@ -223,7 +221,7 @@ because they live under `~/.config`.
   mise shim was tried and lost the race every time; the entry self-heals on its
   own, and the `mimeapps.list` association that routes to it is tracked.
 - **Machine-local state.** `.config/hypr/monitors.lua`, caches, histories,
-  browser profiles, `nvim`'s `lazyvim.json`, worktrunk approvals.
+  browser profiles, worktrunk approvals.
 
 Ruby and Rails tooling (RSpec, RuboCop, Ruby LSP) should come from each
 project's bundle, and ESLint from each project's Node dependencies, rather than

@@ -20,9 +20,9 @@
 # to guess at colors -- an empty file means "no overrides", so each application
 # falls back to its own defaults and looks unstyled rather than wrong.
 #
-# Not listed: .config/hypr/noctalia.lua and .config/nvim/lua/matugen.lua. Both
-# are Lua modules whose callers already pcall the require, and an empty .lua
-# would load as `true` and break the call that follows.
+# Not listed: .config/hypr/noctalia.lua. It is a Lua module whose caller already
+# pcalls the require, and an empty .lua would load as `true` and break the call
+# that follows.
 #
 # Also not listed: .config/zellij/themes/noctalia.kdl, which inverts the rule
 # this script is built on -- for zellij the missing file is the safe state and
