@@ -1,0 +1,4 @@
+*.local.toml
+*.lock
+locks/
+*.bak*

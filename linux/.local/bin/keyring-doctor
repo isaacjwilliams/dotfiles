@@ -125,21 +125,6 @@ else
     fi
 fi
 
-bold "6. Did the chezmoi script run?"
-if command -v chezmoi >/dev/null 2>&1; then
-    state=$(chezmoi state dump 2>/dev/null | grep -c '25-login-keyring' || true)
-    [ "$state" -gt 0 ] &&
-        info "run_onchange_after_25-login-keyring.sh has run at least once" ||
-        bad "no record of run_onchange_after_25-login-keyring.sh having run"
-    pending=$(chezmoi status 2>/dev/null | grep '25-login-keyring' || true)
-    [ -n "$pending" ] && info "pending on next apply: $pending"
-    info "note: run_onchange_ only re-runs when the script itself changes, so a"
-    info "run that exited early will not retry by itself. Run it directly:"
-    info "  bash \$(chezmoi source-path)/run_onchange_after_25-login-keyring.sh"
-else
-    info "chezmoi not on PATH"
-fi
-
 bold "Reference: what the working machine looks like"
 cat <<'REF'
         Exe=/usr/bin/gnome-keyring-daemon

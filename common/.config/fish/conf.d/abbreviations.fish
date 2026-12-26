@@ -49,12 +49,11 @@ abbr -a mu mise use -g
 abbr -a mx mise exec --
 abbr -a mls mise ls
 
-# --- chezmoi --------------------------------------------------------------
-abbr -a cz chezmoi
-abbr -a cza chezmoi apply
-abbr -a cze chezmoi edit
-abbr -a czd chezmoi diff
-abbr -a czcd chezmoi cd
+# --- dotfiles -------------------------------------------------------------
+abbr -a dot mise dot
+abbr -a dota mise dot apply
+abbr -a dotd mise dot diff
+abbr -a boot mise bootstrap
 
 # --- ruby / rails ---------------------------------------------------------
 abbr -a rs rails s

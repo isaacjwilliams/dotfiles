@@ -1,2 +1,2 @@
-# Personal scripts (devlay, ...). fish_add_path is idempotent.
-fish_add_path -g ~/.local/bin
+# My own programs, and the ones from `go install`.
+fish_add_path --global ~/.local/bin ~/go/bin

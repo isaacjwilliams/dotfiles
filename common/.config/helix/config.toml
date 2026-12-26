@@ -1,0 +1,11 @@
+theme = "rex"
+
+# Explain code in Rex: x sends the current line, X sends the selection.
+# Needs rex-explain, from the rex-utils repo.
+[keys.normal.space]
+x = ":sh rex-explain %{buffer_name}:%{cursor_line}"
+X = ":pipe-to rex-explain %{buffer_name}:%{selection_line_start}-%{selection_line_end}"
+
+[keys.select.space]
+x = ":sh rex-explain %{buffer_name}:%{cursor_line}"
+X = ":pipe-to rex-explain %{buffer_name}:%{selection_line_start}-%{selection_line_end}"

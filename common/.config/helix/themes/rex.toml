@@ -1,0 +1,105 @@
+# Follows whatever dark theme Rex is using.
+#
+# Every colour here belongs to the terminal, so Rex decides what it looks like.
+# This needs "Use Extended Dark Theme Palette" turned on in Rex's settings.
+# Light themes need the matching light setting too.
+
+# Interface
+
+"ui.background" = {}
+"ui.text" = {}
+"ui.text.focus" = { fg = "default", modifiers = ["bold"] }
+"ui.text.inactive" = "muted"
+"ui.text.directory" = "blue"
+
+"ui.cursor" = { fg = "background", bg = "muted" }
+"ui.cursor.primary" = { fg = "background", bg = "light-cyan" }
+"ui.cursor.match" = { fg = "yellow", modifiers = ["bold", "underlined"] }
+"ui.selection" = { bg = "selection-dim" }
+"ui.selection.primary" = { bg = "selection" }
+"ui.highlight" = { bg = "selection-dim" }
+"ui.cursorline.primary" = { bg = "surface" }
+"ui.cursorcolumn.primary" = { bg = "surface" }
+
+"ui.linenr" = "faint"
+"ui.linenr.selected" = "default"
+"ui.statusline" = { fg = "default", bg = "raised" }
+"ui.statusline.inactive" = { fg = "muted", bg = "surface" }
+"ui.bufferline" = { fg = "muted", bg = "surface" }
+"ui.bufferline.active" = { fg = "default", bg = "selection" }
+"ui.window" = "border"
+
+"ui.popup" = { bg = "raised" }
+"ui.help" = { bg = "raised" }
+"ui.menu" = { bg = "raised" }
+"ui.menu.selected" = { fg = "default", bg = "selection" }
+"ui.menu.scroll" = { fg = "faint", bg = "border" }
+"ui.picker.header" = "muted"
+"ui.picker.header.column.active" = { fg = "default", modifiers = ["bold"] }
+
+"ui.virtual" = "border"
+"ui.virtual.ruler" = { bg = "surface" }
+"ui.virtual.inlay-hint" = "faint"
+"ui.virtual.jump-label" = { fg = "red", modifiers = ["bold"] }
+
+# Code
+
+"comment" = { fg = "muted", modifiers = ["italic"] }
+"keyword" = "magenta"
+"operator" = "muted"
+"punctuation" = "muted"
+"function" = "blue"
+"function.macro" = "cyan"
+"constructor" = "yellow"
+"type" = "yellow"
+"namespace" = "yellow"
+"constant" = "red"
+"constant.character.escape" = "cyan"
+"string" = "green"
+"string.regexp" = "cyan"
+"string.special" = "cyan"
+"variable.builtin" = "red"
+"variable.other.member" = "cyan"
+"attribute" = "yellow"
+"label" = "magenta"
+"tag" = "blue"
+"special" = "cyan"
+
+"markup.heading" = { fg = "blue", modifiers = ["bold"] }
+"markup.list" = "magenta"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "cyan", modifiers = ["underlined"] }
+"markup.link.text" = "blue"
+"markup.quote" = "muted"
+"markup.raw" = "green"
+
+# Changes and diagnostics
+
+"diff.plus" = "green"
+"diff.delta" = "yellow"
+"diff.minus" = "red"
+
+"error" = "red"
+"warning" = "yellow"
+"info" = "blue"
+"hint" = "cyan"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+# Rex generates these numbered colours from its theme. The greys (232-255) run
+# from the background colour to the text colour.
+[palette]
+background = "16"
+surface = "232"
+raised = "233"
+border = "237"
+faint = "242"
+muted = "246"
+selection = "18"
+selection-dim = "17"

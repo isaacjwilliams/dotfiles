@@ -7,7 +7,7 @@
 # monitor block included, so the output name and mode of whichever machine last
 # saved end up in the dotfiles repo. hyprland.lua requires monitors.lua last and
 # later values win, so this machine-local file is what actually decides the
-# layout. It is listed in .chezmoiignore and never travels between machines.
+# layout. It is not in the dotfiles repo, so it never travels between machines.
 #
 #   hypr-monitors          write the file (refuses to clobber an existing one)
 #   hypr-monitors --force  overwrite it
@@ -103,7 +103,7 @@ mkdir -p "$(dirname "$out")"
 cat > "$out" <<EOF
 -- Monitor layout for $(hostname), generated $(date +%Y-%m-%d) by hypr-monitors.
 --
--- Machine-local. Ignored by chezmoi, required last by hyprland.lua, and
+-- Machine-local. Not in the dotfiles repo, required last by hyprland.lua, and
 -- therefore authoritative over the monitor and workspace rules HyprMod writes
 -- into hyprland-gui.lua.
 --

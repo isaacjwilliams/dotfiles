@@ -1,0 +1,41 @@
+# What a Mac gets, on top of config.toml. Postgres comes from Postgres.app.
+
+[dotfile_groups.macos]
+
+[bootstrap.brew]
+adopt = true # keep apps that are already installed
+
+[bootstrap.packages]
+"brew:fish" = "latest"
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:dash" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:dropbox" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:postgres-app" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:zoom" = "latest"
+
+[bootstrap.user]
+login_shell = "/opt/homebrew/bin/fish"
+
+[bootstrap.settings.macos.dock]
+autohide = true
+tilesize = 64
+
+[bootstrap.settings.macos.finder]
+preferred_view_style = "column"
+
+[bootstrap.settings.macos.keyboard]
+key_repeat = 2
+initial_key_repeat = 25
+
+[tools]
+bat = "latest"
+eza = "latest"
+"conda:imagemagick" = { version = "7.1.2_31", channel = "conda-forge" }
+node = "22.14.0"

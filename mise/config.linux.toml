@@ -1,0 +1,139 @@
+# What a CachyOS machine gets, on top of config.toml. It builds on an install with
+# the Hyprland desktop and fish.
+
+[dotfile_groups.linux]
+
+[dotfile_groups.linux.entries]
+# Apps rewrite these, so they are copies instead of links. Keep a change made in
+# the app with `mise dot add --changed`.
+"~/.config/autostart/com.onepassword.OnePassword.desktop" = { mode = "copy" }
+"~/.config/hypr/hyprland-gui.lua" = { mode = "copy" } # HyprMod
+"~/.config/mimeapps.list" = { mode = "copy" }
+"~/.config/noctalia/config.toml" = { mode = "copy" }
+"~/.config/qt6ct/qt6ct.conf" = { mode = "copy" }
+
+# Only a starting point. The app owns the file after that.
+"~/.config/btop/btop.conf" = { mode = "copy", create_if_missing = true }
+"~/.config/dolphinrc" = { mode = "copy", create_if_missing = true }
+
+# Noctalia writes the rest of this file, which is all colors.
+"~/.config/kdeglobals/shared" = { merge = true, format = "ini" }
+
+# Other config includes these theme files, and foot won't start without its one.
+# Noctalia replaces them the first time it runs. Zellij's isn't here, because
+# Zellij starts without the file, but not with an empty one.
+"~/.config/alacritty/themes/noctalia.toml" = { content = "# Noctalia replaces this.\n", create_if_missing = true }
+"~/.config/btop/themes/noctalia.theme" = { content = "# Noctalia replaces this.\n", create_if_missing = true }
+"~/.config/foot/themes/noctalia" = { content = "# Noctalia replaces this.\n", create_if_missing = true }
+"~/.config/ghostty/themes/noctalia" = { content = "# Noctalia replaces this.\n", create_if_missing = true }
+"~/.config/gtk-3.0/noctalia.css" = { content = "/* Noctalia replaces this. */\n", create_if_missing = true }
+"~/.config/gtk-4.0/noctalia.css" = { content = "/* Noctalia replaces this. */\n", create_if_missing = true }
+"~/.config/kitty/themes/noctalia.conf" = { content = "# Noctalia replaces this.\n", create_if_missing = true }
+"~/.config/qt6ct/colors/noctalia.conf" = { content = "# Noctalia replaces this.\n", create_if_missing = true }
+
+[bootstrap.repos]
+"~/.config/ghostty/shaders" = { url = "https://github.com/sahaj-b/ghostty-cursor-shaders" }
+
+# Only what the CachyOS Hyprland install doesn't include. Kernels, drivers and the
+# bootloader are left out because the installer picks them for each machine. AUR
+# packages are in tasks/cachyos/aur.
+[bootstrap.packages]
+"pacman:cachyos-fish-config" = "latest" # system.fish needs it
+"pacman:cachyos-gaming-meta" = "latest"
+"pacman:cachyos-snapper-support" = "latest"
+"pacman:docker" = "latest"
+"pacman:docker-buildx" = "latest"
+"pacman:docker-compose" = "latest"
+"pacman:flatpak" = "latest"
+"pacman:foot" = "latest"
+"pacman:ghostty" = "latest"
+"pacman:gnome-keyring" = "latest" # chrome-flags.conf needs it
+"pacman:kdenlive" = "latest"
+"pacman:libreoffice-still" = "latest"
+"pacman:mise" = "latest"
+"pacman:obs-studio" = "latest"
+"pacman:shelly-flatpak-backend" = "latest"
+"pacman:socat" = "latest"
+"pacman:steam" = "latest"
+"pacman:tailscale" = "latest"
+"pacman:telegram-desktop" = "latest"
+"pacman:ttf-jetbrains-mono" = "latest"
+"pacman:ttf-nerd-fonts-symbols" = "latest"
+"pacman:ttf-space-mono-nerd" = "latest"
+"pacman:vlc" = "latest"
+"pacman:zellij" = "latest"
+
+[bootstrap.groups]
+docker = { system = true }
+realtime = { system = true }
+
+[bootstrap.users.isaac]
+group = "isaac"
+groups = ["docker", "realtime"]
+
+# Start these at boot, but not now: starting greetd would end the session.
+[bootstrap.services]
+"NetworkManager.service" = { state = "unchanged" }
+"ananicy-cpp.service" = { state = "unchanged" }
+"avahi-daemon.service" = { state = "unchanged" }
+"bluetooth.service" = { state = "unchanged" }
+"cachyos-rate-mirrors.timer" = { state = "unchanged" }
+"docker.service" = { state = "unchanged" }
+"fstrim.timer" = { state = "unchanged" }
+"greetd.service" = { state = "unchanged" }
+"snapper-cleanup.timer" = { state = "unchanged" }
+"tailscaled.service" = { state = "unchanged" }
+"ufw.service" = { state = "unchanged" }
+
+[bootstrap.user]
+login_shell = "/usr/bin/fish"
+
+[bootstrap.hooks]
+post-packages = ["mise run cachyos:aur", "mise run cachyos:login-keyring"]
+post-dotfiles = "~/.local/bin/hypr-monitors"
+
+[tools]
+lazydocker = "latest"
+node = "25.2.1"
+postgres = "16.14"
+
+[settings]
+# Installing without upgrading can leave an Arch system half upgraded.
+system_packages.pacman_full_upgrade = true
+
+[env]
+# Outside mise's own folder, so upgrading Postgres never takes the data with it.
+PGDATA = "{{env.HOME}}/.local/share/postgres/16"
+
+[tasks.pg-init]
+description = "Initialize the local Postgres cluster and create the root superuser"
+run = '''
+if [ -d "$PGDATA/base" ]; then
+  echo "cluster already initialized at $PGDATA"
+  exit 0
+fi
+
+mkdir -p "$PGDATA"
+initdb --username=postgres --auth=trust --encoding=UTF8 --locale=en_US.UTF-8
+pg_ctl -l "$PGDATA/server.log" -w start
+psql -U postgres -c 'create user root with superuser;'
+echo "cluster ready at $PGDATA"
+'''
+
+[tasks.pg-start]
+description = "Start the local Postgres cluster"
+run = '''
+pg_ctl status >/dev/null 2>&1 && { echo "already running"; exit 0; }
+pg_ctl -l "$PGDATA/server.log" -w start
+'''
+
+[tasks.pg-stop]
+description = "Stop the local Postgres cluster"
+run = '''
+pg_ctl status >/dev/null 2>&1 || { echo "not running"; exit 0; }
+pg_ctl -w -m fast stop
+'''
+
+[tasks.pg-status]
+description = "Show local Postgres cluster status"
+run = "pg_ctl status"
