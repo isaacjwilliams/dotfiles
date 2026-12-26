@@ -12,7 +12,6 @@ packages=(
   dropbox
   google-chrome
   hyprmod
-  spotify
 )
 
 missing=()
