@@ -17,6 +17,7 @@ fzf = "latest"
 gh = "latest"
 "github:semaphoreci/cli" = "latest" # sem
 go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
 helix = "latest"
 heroku = "latest"
 jq = "latest"
@@ -24,7 +25,7 @@ lazygit = "latest"
 neovim = "latest"
 ripgrep = "latest"
 ruby = "3.4.2"
-rust = "latest"
+rust = { version = "latest", components = ["rust-analyzer", "rust-src"] }
 shellcheck = "latest"
 stripe = "latest"
 tree-sitter = "latest"
@@ -43,7 +44,7 @@ GOBIN = "{{env.HOME}}/go/bin"
 _.path = ["{{env.HOME}}/go/bin"]
 
 [hooks]
-postinstall = "mise run fish-plugins && mise run node-corepack"
+postinstall = "mise run fish-plugins && mise run node-corepack && mise run ruby-lsp"
 
 [tasks.bootstrap]
 description = "Set up Claude Code, Codex and the Rex tools from their own repos"
@@ -81,4 +82,14 @@ command -v node >/dev/null || exit 0
 # Node 25 and later don't include corepack.
 command -v corepack >/dev/null || npm install -g corepack@latest
 corepack enable
+'''
+
+[tasks.ruby-lsp]
+description = "Add the Ruby language server and its Rails support to the active Ruby"
+run = '''
+command -v ruby >/dev/null || exit 0
+# These go in Ruby's own gem folder, because Ruby LSP looks for the Rails gem there.
+for GEM in ruby-lsp ruby-lsp-rails; do
+  gem list --installed --exact "$GEM" >/dev/null || gem install "$GEM" --no-document
+done
 '''
