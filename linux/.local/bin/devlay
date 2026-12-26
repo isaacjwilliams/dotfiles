@@ -112,8 +112,8 @@ done < "$layout_file"
 # which is how a lazygit opened that way ends up without delta.
 #
 # So every command goes through a login shell -- `fish -l -c 'exec CMD'` --
-# exactly as a hand-opened window would. config.fish runs mise activate, so the
-# program and everything below it see the interactive PATH. exec replaces the
+# exactly as a hand-opened window would. config.fish puts mise's tools on the PATH,
+# so the program and everything below it find them. exec replaces the
 # shell, leaving no wrapper process behind.
 #
 # The shell costs Ghostty its title: it builds one from the command it is

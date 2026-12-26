@@ -25,14 +25,14 @@ login_shell = "/opt/homebrew/bin/fish"
 
 [bootstrap.settings.macos.dock]
 autohide = true
-tilesize = 64
 
 [bootstrap.settings.macos.finder]
 preferred_view_style = "column"
 
-[bootstrap.settings.macos.keyboard]
-key_repeat = 2
-initial_key_repeat = 25
+# macOS stores these as decimals, and mise's named settings expect whole numbers.
+[bootstrap.settings.macos.defaults]
+NSGlobalDomain = { KeyRepeat = 2.0, InitialKeyRepeat = 25.0 }
+"com.apple.dock" = { tilesize = 64.0 }
 
 [tools]
 bat = "latest"

@@ -97,10 +97,6 @@ lazydocker = "latest"
 node = "25.2.1"
 postgres = "16.14"
 
-[settings]
-# Installing without upgrading can leave an Arch system half upgraded.
-system_packages.pacman_full_upgrade = true
-
 [env]
 # Outside mise's own folder, so upgrading Postgres never takes the data with it.
 PGDATA = "{{env.HOME}}/.local/share/postgres/16"
