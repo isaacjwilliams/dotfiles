@@ -30,6 +30,8 @@ leader("-", "pane.split", { direction = "down" })
 leader("=", "pane.balance")
 leader("w>d", "pane.close")
 leader("w>m", "pane.zoom")
+leader("w>t", "pane.move_to_tab")
+leader("w>shift+t", "pane.move_to_new_tab") -- like Ctrl-W T
 
 -- Quick switch
 leader("space", "pane.go_to")          -- any pane, tab, or session
