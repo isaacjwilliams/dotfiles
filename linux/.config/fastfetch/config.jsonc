@@ -6,7 +6,7 @@
   },
   "display": {
     "separator": " ",
-    "key": { "width": 6 },
+    "key": { "width": 7 },
     "size": { "ndigits": 1, "binaryPrefix": "jedec", "spaceBeforeUnit": "never" },
     "freq": { "ndigits": 1 },
     "duration": { "abbreviation": true, "spaceBeforeUnit": "never" }
