@@ -1,0 +1,31 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  // The same fields as on Tower, with an Apple instead of HAL.
+  "logo": {
+    // The striped 1977 logo. $1-$6 in the file pick these colours; 38;5;208 is orange.
+    "type": "file",
+    "source": "~/.config/fastfetch/apple.txt",
+    "color": { "1": "green", "2": "yellow", "3": "38;5;208", "4": "red", "5": "magenta", "6": "blue" },
+    "padding": { "left": 1, "right": 2 }
+  },
+  "display": {
+    "separator": " ",
+    "color": { "keys": "green" },
+    "key": { "width": 6 },
+    "size": { "ndigits": 1, "binaryPrefix": "jedec", "spaceBeforeUnit": "never" },
+    "freq": { "ndigits": 1 },
+    "duration": { "abbreviation": true, "spaceBeforeUnit": "never" }
+  },
+  "modules": [
+    { "type": "kernel", "key": "Kern", "format": "{release}" },
+    { "type": "uptime", "key": "Up" },
+    { "type": "shell", "format": "{pretty-name}" },
+    { "type": "terminal", "key": "Term", "format": "{pretty-name}" },
+    { "type": "cpu", "format": "{name~6} @ {freq-max}" }, // "Apple M2" -> "M2"
+    { "type": "gpu", "format": "{name~6} ({core-count} cores)" },
+    { "type": "memory", "key": "Mem", "format": "{used} / {total} ({percentage})" },
+    { "type": "swap", "format": "{used} / {total} ({percentage})" },
+    { "type": "disk", "key": "Disk", "folders": "/", "format": "{size-used} / {size-total} ({size-percentage})" },
+    { "type": "localip", "key": "IP", "format": "{ipv4~0,-3}" } // drop the "/22"
+  ]
+}

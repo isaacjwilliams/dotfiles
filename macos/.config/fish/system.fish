@@ -14,5 +14,6 @@ if status is-interactive
         builtin history --show-time='%F %T ' $argv
     end
     function fish_greeting
+        fastfetch
     end
 end

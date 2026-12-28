@@ -34,5 +34,6 @@ NSGlobalDomain = { KeyRepeat = 2.0, InitialKeyRepeat = 25.0 }
 [tools]
 bat = "latest"
 eza = "latest"
+fastfetch = "latest"
 "conda:imagemagick" = { version = "7.1.2_31", channel = "conda-forge" }
 node = "22.14.0"
