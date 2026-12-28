@@ -1,3 +1,4 @@
+# In conf.d, not functions, because Pure installs its own fish_title there.
 function fish_title --description 'Show worktree or full path, followed by the command'
     set -l location "$PWD"
     set -l worktree (command git rev-parse --show-toplevel 2>/dev/null)
