@@ -8,8 +8,9 @@ packages, services, settings, dotfiles and tools.
 | `mise/` | The setup itself, linked to `~/.config/mise`. `config.toml` is for every machine; `config.linux.toml` and `config.macos.toml` add to it. |
 | `common/` | Dotfiles for every machine |
 | `linux/`, `macos/` | Dotfiles for one system |
+| `tower/` | Dotfiles for one machine, Tower |
 
-The last three mirror the home folder, so `common/.gitconfig` is linked to `~/.gitconfig`.
+The last four mirror the home folder, so `common/.gitconfig` is linked to `~/.gitconfig`.
 
 ## Set up a new machine
 
@@ -38,12 +39,18 @@ It clones Neovim's config, [agents](https://github.com/isaacjwilliams/agents) an
 On CachyOS, finish with `sudo chwd -a` for graphics drivers, `sudo tailscale up`, and a reboot. On a Mac, install Rex by
 hand, because there's no Homebrew cask for it. The [agent crew](https://github.com/isaacjwilliams/crew-home) is separate.
 
+A machine can have a folder of its own, for files that no other folder has. Only Tower does so far. mise can't tell
+machines apart by name, so turn the folder on there, in a file that Git ignores:
+
+    echo '[dotfile_groups.tower]' >> ~/.config/mise/config.local.toml
+    mise dot apply
+
 ## Change something
 
 | To | Do this |
 |---|---|
 | Edit a dotfile | Edit it where it is. It's a link into this repo. |
-| Add a dotfile | Put it in `common/`, `linux/` or `macos/`, then `mise dot apply` |
+| Add a dotfile | Put it in `common/`, `linux/`, `macos/` or `tower/`, then `mise dot apply` |
 | Add a tool | `mise use -g <tool>`, which edits `config.toml` |
 | Add a package or service | Edit `config.linux.toml` or `config.macos.toml`, then `mise bootstrap` |
 | See what would change | `mise bootstrap --dry-run` |

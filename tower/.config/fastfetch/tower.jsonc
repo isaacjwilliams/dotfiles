@@ -1,0 +1,31 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    // HAL 9000's eye on a nameplate. $1-$4 in the file pick these colours.
+    "type": "file",
+    "source": "~/.config/fastfetch/tower.txt",
+    "color": { "1": "bright_black", "2": "red", "3": "bright_red", "4": "bright_yellow" },
+    "padding": { "left": 1, "right": 2 }
+  },
+  "display": {
+    "separator": " ",
+    "color": { "keys": "red" },
+    "key": { "width": 6 },
+    "size": { "ndigits": 1, "binaryPrefix": "jedec", "spaceBeforeUnit": "never" },
+    "freq": { "ndigits": 1 },
+    "duration": { "abbreviation": true, "spaceBeforeUnit": "never" }
+  },
+  "modules": [
+    { "type": "kernel", "key": "Kern", "format": "{release}" },
+    { "type": "uptime", "key": "Up" },
+    { "type": "shell", "format": "{pretty-name}" },
+    { "type": "terminal", "key": "Term", "format": "{pretty-name}" },
+    // The name is "13th Gen Intel(R) Core(TM) i9-13900K"; ~27 skips to "i9-13900K".
+    { "type": "cpu", "format": "{name~27} @ {freq-max}" },
+    { "type": "gpu", "format": "{name~8}" }, // "GeForce RTX 4090" -> "RTX 4090"
+    { "type": "memory", "key": "Mem", "format": "{used} / {total} ({percentage})" },
+    { "type": "swap", "format": "{used} / {total} ({percentage})" },
+    { "type": "disk", "key": "Disk", "folders": "/", "format": "{size-used} / {size-total} ({size-percentage})" },
+    { "type": "localip", "key": "IP", "format": "{ipv4~0,-3}" } // drop the "/22"
+  ]
+}
