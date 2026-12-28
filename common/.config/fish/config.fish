@@ -1,8 +1,8 @@
 # What this system needs first: linux/ and macos/ each have a system.fish.
 source ~/.config/fish/system.fish
 
-set -gx EDITOR nvim
-set -gx VISUAL nvim
+set -gx EDITOR hx
+set -gx VISUAL hx
 
 # Keep this after system.fish, so mise's tools come first on the PATH.
 if status is-interactive

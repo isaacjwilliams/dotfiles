@@ -2,7 +2,6 @@
   email = isaac@thewilliams.ws
   name = Isaac Williams
 [core]
-  editor = nvim
   pager = delta
 [interactive]
   diffFilter = delta --color-only

@@ -1,7 +1,7 @@
 # Fallback shell; fish is the primary interactive shell.
 export PATH="$HOME/.local/bin:$HOME/go/bin:/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
-export EDITOR=nvim
-export VISUAL=nvim
+export EDITOR=hx
+export VISUAL=hx
 if [[ -o interactive ]]; then
   eval "$(mise activate zsh)"
 else
