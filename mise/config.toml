@@ -85,6 +85,8 @@ dir = "{{env.HOME}}/Code/helix"
 run = '''
 REV=$(git rev-parse HEAD | cut -c 1-8)
 if ! hx --version | grep -q "$REV"; then
+  # Otherwise cargo builds Steel in /tmp, which is in memory on Linux and too small.
+  export CARGO_TARGET_DIR="$PWD/target"
   # Helix loads its themes, queries and grammars from this checkout.
   HELIX_DEFAULT_RUNTIME="$PWD/runtime" cargo xtask steel
   # The build rewrites this file, and mise won't update a repo with changes.
