@@ -5,6 +5,15 @@ theme = "rex"
 [editor.file-picker]
 hidden = false
 
+# Scroll the view a line at a time, like zj and zk.
+[keys.normal]
+C-j = "scroll_down"
+C-k = "scroll_up"
+
+[keys.select]
+C-j = "scroll_down"
+C-k = "scroll_up"
+
 # Explain code in Rex: x sends the current line, X sends the selection.
 # Needs rex-explain, from the rex-utils repo.
 [keys.normal.space]
