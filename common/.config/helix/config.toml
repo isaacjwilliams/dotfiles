@@ -21,6 +21,9 @@ x = ":sh rex-explain %{buffer_name}:%{cursor_line}"
 X = ":pipe-to rex-explain %{buffer_name}:%{selection_line_start}-%{selection_line_end}"
 # Reload every open file, after something else has changed them.
 R = ":reload-all"
+# Preview this Markdown file in Rex, beside Helix. It updates on save.
+# Needs rex-preview, from the rex-utils repo.
+m = ':sh rex-preview "%{file_path_absolute}"'
 
 [keys.select.space]
 x = ":sh rex-explain %{buffer_name}:%{cursor_line}"
