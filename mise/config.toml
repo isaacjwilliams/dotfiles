@@ -18,6 +18,7 @@ delta = "latest"
 fd = "latest"
 fzf = "latest"
 gh = "latest"
+"github:helix-editor/helix" = { version = "latest", rename_exe = "hxs" } # stock Helix, if hx breaks
 "github:semaphoreci/cli" = "latest" # sem
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"

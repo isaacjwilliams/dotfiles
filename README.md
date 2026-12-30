@@ -36,7 +36,8 @@ Open a new shell, sign in, and run the rest. Choose SSH when `gh` asks, and let 
 It clones Neovim's config, [agents](https://github.com/isaacjwilliams/agents),
 [rex-utils](https://github.com/isaacjwilliams/rex-utils) and
 [Helix with Steel plugins](https://github.com/mattwparas/helix), and installs the last three. Helix is built from source,
-so it takes a few minutes. Keep `~/Code/helix`, because Helix loads files from it.
+so it takes a few minutes. Keep `~/Code/helix`, because Helix loads files from it. If it breaks, `hxs` runs the stock
+release.
 
 On CachyOS, finish with `sudo chwd -a` for graphics drivers, `sudo tailscale up`, and a reboot. On a Mac, install Rex by
 hand, because there's no Homebrew cask for it. The [agent crew](https://github.com/isaacjwilliams/crew-home) is separate.
