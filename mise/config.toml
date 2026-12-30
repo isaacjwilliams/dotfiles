@@ -6,6 +6,9 @@
 [bootstrap.repos]
 "~/.config/nvim" = { url = "git@github.com:isaacjwilliams/nvim.git" }
 "~/Code/agents" = { url = "git@github.com:isaacjwilliams/agents.git" }
+# Helix with Steel plugins, until Helix has them itself. Pinned, because it's
+# still experimental. After changing the commit, run `mise bootstrap`.
+"~/Code/helix" = { url = "https://github.com/mattwparas/helix.git", ref = "d6aa24d1e65198bf5e2671a4ffdc5d20f9f1be17", filter = "blob:none" }
 "~/Code/rex-utils" = { url = "git@github.com:isaacjwilliams/rex-utils.git" }
 
 [tools]
@@ -18,7 +21,6 @@ gh = "latest"
 "github:semaphoreci/cli" = "latest" # sem
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
-helix = "latest"
 heroku = "latest"
 jq = "latest"
 lazygit = "latest"
@@ -47,10 +49,11 @@ _.path = ["{{env.HOME}}/go/bin"]
 postinstall = "mise run fish-plugins && mise run node-corepack && mise run ruby-lsp"
 
 [tasks.bootstrap]
-description = "Set up Claude Code, Codex and the Rex tools from their own repos"
+description = "Set up Claude Code, Codex, the Rex tools and Helix from their own repos"
 run = [
   "~/Code/agents/install",
   "~/Code/rex-utils/install",
+  "mise run helix",
 ]
 
 [tasks.fish-plugins]
@@ -73,6 +76,25 @@ fi
 WANT=$(tr "A-Z" "a-z" <"$PLUGINS" | sort)
 HAVE=$(fish -c "fisher list" 2>/dev/null | tr "A-Z" "a-z" | sort)
 [ "$WANT" = "$HAVE" ] || fish -c "fisher update" </dev/null
+'''
+
+[tasks.helix]
+description = "Build Helix with Steel plugins, and install its file tree"
+dir = "{{env.HOME}}/Code/helix"
+run = '''
+REV=$(git rev-parse HEAD | cut -c 1-8)
+if ! hx --version | grep -q "$REV"; then
+  # Helix loads its themes, queries and grammars from this checkout.
+  HELIX_DEFAULT_RUNTIME="$PWD/runtime" cargo xtask steel
+  # The build rewrites this file, and mise won't update a repo with changes.
+  git restore steel-docs.md
+  # The build can fail without an error, so check that it worked.
+  hx --version | grep "$REV"
+fi
+
+# init.scm needs this.
+[ -d "$HOME/.local/share/steel/cogs/grove" ] ||
+  forge pkg install --git https://github.com/ivoronin/grove.hx.git --force
 '''
 
 [tasks.node-corepack]

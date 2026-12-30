@@ -1,5 +1,5 @@
-;; Only the Steel fork of Helix reads this file. Stock Helix ignores it.
-;; Install the file tree: forge pkg install --git https://github.com/ivoronin/grove.hx.git --force
+;; Only Helix with Steel plugins reads this file. `mise run helix` builds it and
+;; installs the file tree.
 (require "grove/grove.scm")
 (require "helix/keymaps.scm")
 

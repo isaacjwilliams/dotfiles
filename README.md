@@ -33,8 +33,10 @@ Open a new shell, sign in, and run the rest. Choose SSH when `gh` asks, and let 
     gh auth login
     mise bootstrap
 
-It clones Neovim's config, [agents](https://github.com/isaacjwilliams/agents) and
-[rex-utils](https://github.com/isaacjwilliams/rex-utils), and installs the last two.
+It clones Neovim's config, [agents](https://github.com/isaacjwilliams/agents),
+[rex-utils](https://github.com/isaacjwilliams/rex-utils) and
+[Helix with Steel plugins](https://github.com/mattwparas/helix), and installs the last three. Helix is built from source,
+so it takes a few minutes. Keep `~/Code/helix`, because Helix loads files from it.
 
 On CachyOS, finish with `sudo chwd -a` for graphics drivers, `sudo tailscale up`, and a reboot. On a Mac, install Rex by
 hand, because there's no Homebrew cask for it. The [agent crew](https://github.com/isaacjwilliams/crew-home) is separate.
@@ -55,6 +57,7 @@ machines apart by name, so turn the folder on there, in a file that Git ignores:
 | Add a package or service | Edit `config.linux.toml` or `config.macos.toml`, then `mise bootstrap` |
 | See what would change | `mise bootstrap --dry-run` |
 | Get changes from another machine | `git -C ~/.dotfiles pull`, then `mise bootstrap` |
+| Update Helix | Change its commit in `config.toml`, then `mise bootstrap` |
 | Set something on one machine only | `mise/config.local.toml`, which Git ignores |
 
 Some Linux apps rewrite their own config, so those files are copies instead of links. `config.linux.toml` lists them.
