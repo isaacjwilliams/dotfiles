@@ -1,5 +1,10 @@
 theme = "rex"
 
+# Show hidden files in the file picker and global search.
+# The ignore file next to this one hides generated files.
+[editor.file-picker]
+hidden = false
+
 # Explain code in Rex: x sends the current line, X sends the selection.
 # Needs rex-explain, from the rex-utils repo.
 [keys.normal.space]

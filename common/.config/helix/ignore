@@ -1,0 +1,31 @@
+# Generated files to leave out of Helix's file picker and global search.
+# Helix already skips .git and anything in a project's .gitignore. This covers
+# generated files that a project commits, and folders outside a Git repo.
+#
+# vendor, bin, build and dist are left out because they can hold real source.
+
+.DS_Store
+
+# Rust
+target/
+
+# Node
+node_modules/
+
+# Yarn Plug'n'Play. .yarn/patches stays visible because people write those.
+.pnp.*
+.yarn/cache/
+.yarn/plugins/
+.yarn/releases/
+.yarn/sdks/
+.yarn/unplugged/
+
+# Ruby
+.bundle/
+
+# Python
+__pycache__/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
